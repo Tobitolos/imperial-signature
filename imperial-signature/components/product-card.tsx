@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group block border border-[var(--line)] bg-ink-2 transition hover:border-gold/60"
+      className="card-lift group block border border-[var(--line)] bg-ink-2"
     >
       <ProductArt
         visual={product.visual}

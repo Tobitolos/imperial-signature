@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { useCart } from "@/components/cart-provider";
-import { brand } from "@/lib/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const nav = [
   { href: "/clothing", label: "Clothings" },
@@ -33,18 +33,10 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(7,7,7,0.92)] backdrop-blur-md">
+    <header id="top" className="site-header sticky top-0 z-40 border-b border-[var(--line)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <Link href="/" className="group flex min-w-0 items-center gap-3">
-          <BrandLogo className="h-10 w-auto md:h-12" priority />
-          <span className="hidden min-w-0 sm:block">
-            <span className="block font-display text-lg tracking-[0.16em] text-cream uppercase md:text-xl">
-              {brand.name}
-            </span>
-            <span className="block text-[10px] tracking-[0.18em] text-gold uppercase">
-              {brand.category}
-            </span>
-          </span>
+        <Link href="/" className="shrink-0" aria-label="Imperial Signature home">
+          <BrandLogo className="h-12 w-auto md:h-14" priority />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
@@ -52,7 +44,8 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className={`text-[11px] tracking-[0.22em] uppercase transition-colors ${
+              data-active={pathname === item.href}
+              className={`nav-link text-[11px] tracking-[0.22em] uppercase transition-colors ${
                 pathname === item.href ? "text-gold-bright" : "text-muted hover:text-cream"
               }`}
             >
@@ -62,6 +55,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <Link
             href="/cart"
             className="relative text-[11px] tracking-[0.22em] text-gold uppercase"

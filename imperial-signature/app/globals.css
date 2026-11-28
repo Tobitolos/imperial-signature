@@ -1,74 +1,273 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="dark"] {
   --background: #070707;
   --foreground: #f4ead8;
+  --ink: #070707;
+  --ink-2: #121212;
+  --cream: #f4ead8;
+  --muted: #9c917c;
+  --gold: #c9a962;
+  --gold-bright: #ead7a5;
+  --gold-dim: #8d7341;
   --line: rgba(201, 169, 98, 0.28);
+  --header: rgba(7, 7, 7, 0.9);
+  --glow: rgba(201, 169, 98, 0.22);
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --background: #f6f1e6;
+  --foreground: #16130f;
+  --ink: #f6f1e6;
+  --ink-2: #fffdf8;
+  --cream: #16130f;
+  --muted: #6b6254;
+  --gold: #8f6f28;
+  --gold-bright: #6e5318;
+  --gold-dim: #b4923c;
+  --line: rgba(143, 111, 40, 0.28);
+  --header: rgba(246, 241, 230, 0.92);
+  --glow: rgba(143, 111, 40, 0.18);
+  --shadow: rgba(22, 19, 15, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ink: #070707;
-  --color-ink-2: #101010;
-  --color-gold: #c9a962;
-  --color-gold-bright: #ead7a5;
-  --color-gold-dim: #8d7341;
-  --color-cream: #f4ead8;
-  --color-muted: #9c917c;
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-dim: var(--gold-dim);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
   --font-sans: var(--font-outfit);
   --font-display: var(--font-cormorant);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #070707;
-  color: #f4ead8;
+  background: var(--ink);
+  color: var(--cream);
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.site-header {
+  background: var(--header);
+  backdrop-filter: blur(16px);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse at 50% 35%, var(--glow), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(201, 169, 98, 0.08), transparent 48%);
+}
+
+.logo-glow {
+  filter: drop-shadow(0 0 28px var(--glow));
+  animation: float 6.5s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.85s ease both;
+}
+
+.fade-up-delay {
+  animation: fadeUp 0.9s ease 0.12s both;
+}
+
+.fade-up-late {
+  animation: fadeUp 1s ease 0.22s both;
+}
+
+.card-lift {
+  transition:
+    transform 320ms ease,
+    box-shadow 320ms ease,
+    border-color 320ms ease,
+    background-color 280ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-7px);
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow: 0 22px 44px var(--shadow), 0 0 0 1px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 0;
+  background: var(--gold);
+  transition: width 280ms ease;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  width: 100%;
+}
+
+.btn-gold,
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .btn-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #c9a962;
-  background: #c9a962;
-  padding: 0.85rem 1.5rem;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  background: var(--gold);
   color: #070707;
-  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .btn-gold:hover {
-  background: #ead7a5;
+  background: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px var(--glow);
 }
 
 .btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #c9a962;
-  padding: 0.85rem 1.5rem;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #c9a962;
-  transition: background-color 150ms ease, color 150ms ease;
+  border: 1px solid var(--gold);
+  color: var(--gold);
 }
 
 .btn-ghost:hover {
-  background: #c9a962;
+  background: var(--gold);
   color: #070707;
+  transform: translateY(-1px);
+}
+
+.btn-gold::after,
+.btn-ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 48%,
+    transparent 72%
+  );
+  transform: translateX(-130%);
+}
+
+.btn-gold:hover::after,
+.btn-ghost:hover::after {
+  transform: translateX(130%);
+  transition: transform 620ms ease;
+}
+
+.scroll-top {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--gold);
+  background: var(--header);
+  color: var(--gold);
+  box-shadow: 0 10px 28px var(--shadow);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.scroll-top:hover {
+  background: var(--gold);
+  color: #070707;
+  transform: translateY(-2px);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 12px var(--glow);
+  pointer-events: none;
 }
 
 input,
 textarea,
 select {
   outline: none;
+  background: var(--ink);
+  color: var(--cream);
+  transition: border-color 160ms ease, background-color 280ms ease, color 280ms ease;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: #c9a962;
+  border-color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

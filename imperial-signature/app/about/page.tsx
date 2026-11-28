@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl px-5 py-16 md:px-8">
-      <BrandLogo className="h-24 w-auto" />
+      <BrandLogo className="logo-glow h-28 w-auto" />
       <p className="mt-8 text-[11px] tracking-[0.28em] text-gold uppercase">{brand.category}</p>
       <h1 className="mt-4 font-display text-5xl text-cream md:text-6xl">{brand.name}</h1>
       <p className="mt-6 font-display text-3xl italic text-gold-bright">{brand.slogan}</p>

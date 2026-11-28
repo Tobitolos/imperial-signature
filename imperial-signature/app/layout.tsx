@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import { CartProvider } from "@/components/cart-provider";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { brand } from "@/lib/brand";
@@ -27,20 +29,31 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${brand.name} · ${brand.slogan}`,
     description: brand.positioning,
-    images: ["/brand/banner.jpg"],
+    images: ["/brand/logo.png"],
   },
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem("is-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} ${cormorant.variable} h-full`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-theme="dark"
+      className={`${outfit.variable} ${cormorant.variable} h-full`}
+    >
       <body className="flex min-h-full flex-col bg-ink font-sans text-cream antialiased">
+        <Script id="is-theme" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
         <CartProvider>
           <Suspense fallback={null}>
             <SiteHeader />
           </Suspense>
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <ScrollToTop />
         </CartProvider>
       </body>
     </html>
