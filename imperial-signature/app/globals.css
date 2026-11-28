@@ -67,15 +67,127 @@ body {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-.hero-glow {
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: min(88vh, 820px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 35%, var(--glow), transparent 58%),
-    radial-gradient(ellipse at 50% 100%, rgba(201, 169, 98, 0.08), transparent 48%);
+    radial-gradient(ellipse 70% 55% at 50% 42%, var(--glow), transparent 62%),
+    var(--ink);
 }
 
-.logo-glow {
-  filter: drop-shadow(0 0 28px var(--glow));
-  animation: float 6.5s ease-in-out infinite;
+.hero-stage::before,
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  width: 3.25rem;
+  height: 3.25rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.hero-stage::before {
+  top: 1.5rem;
+  left: 1.5rem;
+  border-top: 1px solid var(--gold);
+  border-left: 1px solid var(--gold);
+}
+
+.hero-stage::after {
+  right: 1.5rem;
+  bottom: 1.5rem;
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.hero-corner {
+  position: absolute;
+  width: 3.25rem;
+  height: 3.25rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.hero-corner-tr {
+  top: 1.5rem;
+  right: 1.5rem;
+  border-top: 1px solid var(--gold);
+  border-right: 1px solid var(--gold);
+}
+
+.hero-corner-bl {
+  left: 1.5rem;
+  bottom: 1.5rem;
+  border-bottom: 1px solid var(--gold);
+  border-left: 1px solid var(--gold);
+}
+
+.hero-frame {
+  position: relative;
+  display: flex;
+  max-width: 42rem;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.hero-kicker {
+  letter-spacing: 0.42em;
+}
+
+.logo-disc {
+  line-height: 0;
+}
+
+.logo-mark {
+  height: auto;
+  max-width: 100%;
+}
+
+.logo-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #070707;
+  padding: 0.1rem 0.2rem;
+}
+
+.logo-header .logo-mark {
+  max-height: 2.75rem;
+}
+
+.logo-hero {
+  display: grid;
+  place-items: center;
+}
+
+.logo-hero .logo-mark {
+  width: min(22rem, 72vw);
+}
+
+[data-theme="dark"] .logo-hero {
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 26px var(--glow));
+}
+
+[data-theme="light"] .logo-hero {
+  width: min(20rem, 78vw);
+  height: min(20rem, 78vw);
+  overflow: hidden;
+  border-radius: 50%;
+  background: #050505;
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+[data-theme="light"] .logo-hero .logo-mark {
+  width: 86%;
 }
 
 .fade-up {
@@ -208,16 +320,6 @@ body {
   background: var(--gold);
   color: #070707;
   transform: translateY(-2px);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
 }
 
 @keyframes fadeUp {

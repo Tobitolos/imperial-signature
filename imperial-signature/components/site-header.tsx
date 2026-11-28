@@ -16,14 +16,19 @@ const nav = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { itemCount, hydrated } = useCart();
+  const { itemCount } = useCart();
   const [open, setOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
+  const [cartReady, setCartReady] = useState(false);
 
   if (menuPath !== pathname) {
     setMenuPath(pathname);
     if (open) setOpen(false);
   }
+
+  useEffect(() => {
+    setCartReady(true);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -35,8 +40,8 @@ export function SiteHeader() {
   return (
     <header id="top" className="site-header sticky top-0 z-40 border-b border-[var(--line)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <Link href="/" className="shrink-0" aria-label="Imperial Signature home">
-          <BrandLogo className="h-12 w-auto md:h-14" priority />
+        <Link href="/" className="flex h-14 shrink-0 items-center" aria-label="Imperial Signature home">
+          <BrandLogo />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
@@ -61,7 +66,7 @@ export function SiteHeader() {
             className="relative text-[11px] tracking-[0.22em] text-gold uppercase"
           >
             Cart
-            {hydrated && itemCount > 0 ? (
+            {cartReady && itemCount > 0 ? (
               <span className="ml-2 inline-flex min-w-5 items-center justify-center border border-gold px-1 text-[10px] text-gold-bright">
                 {itemCount}
               </span>

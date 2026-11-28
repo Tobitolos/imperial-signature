@@ -10,28 +10,29 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-[var(--line)]">
-        <div className="hero-glow pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-5 py-20 text-center md:px-8 md:py-28">
-          <BrandLogo className="logo-glow h-40 w-auto md:h-56" priority />
-          <p className="fade-up mt-8 text-[11px] tracking-[0.32em] text-gold uppercase">
-            {brand.category}
+      <section className="hero-stage border-b border-[var(--line)]">
+        <span className="hero-corner hero-corner-tr" aria-hidden />
+        <span className="hero-corner hero-corner-bl" aria-hidden />
+        <div className="hero-frame">
+          <p className="hero-kicker fade-up text-[10px] text-gold uppercase">
+            Lagos · {brand.category}
           </p>
-          <h1 className="fade-up-delay mt-5 font-display text-5xl italic leading-none text-cream md:text-7xl">
+          <div className="fade-up mt-8">
+            <BrandLogo priority variant="hero" />
+          </div>
+          <div className="gold-rule fade-up mt-8 w-24" />
+          <h1 className="fade-up-delay mt-7 font-display text-5xl font-medium leading-[0.95] text-cream md:text-7xl">
             {brand.slogan}
           </h1>
-          <p className="fade-up-late mt-6 max-w-xl text-base leading-8 text-muted md:text-lg">
+          <p className="fade-up-late mt-6 max-w-md font-display text-xl text-muted md:text-2xl">
             {brand.tagline}
-          </p>
-          <p className="fade-up-late mt-3 text-sm tracking-[0.12em] text-gold uppercase">
-            {brand.taglineFr}
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href="/clothing" className="btn-gold">
-              Unisex clothings
+              Shop clothings
             </Link>
             <Link href="/fragrances" className="btn-ghost">
-              Luxury fragrances
+              Shop perfumes
             </Link>
           </div>
         </div>

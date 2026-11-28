@@ -4,7 +4,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
   useSyncExternalStore,
 } from "react";
 import type { ClothingSize } from "@/lib/catalog";
@@ -68,11 +70,11 @@ function getServerSnapshot() {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const lines = useSyncExternalStore(subscribe, readSnapshot, getServerSnapshot);
-  const hydrated = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const addItem = useCallback(
     (productId: string, options?: { size?: ClothingSize; quantity?: number }) => {
