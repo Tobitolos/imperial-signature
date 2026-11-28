@@ -19,7 +19,7 @@ export function CartView() {
     return (
       <div className="border border-[var(--line)] px-8 py-16 text-center">
         <p className="font-display text-4xl text-cream">Your cart is empty</p>
-        <p className="mt-4 text-muted">Clothing and fragrances wait in the sample catalog.</p>
+        <p className="mt-4 text-muted">Unisex clothings and perfumes wait in the sample catalog.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/clothing" className="btn-gold">
             Shop clothing

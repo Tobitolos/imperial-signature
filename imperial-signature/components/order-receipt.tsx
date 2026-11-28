@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { contact } from "@/lib/brand";
 import { ORDER_STORAGE_KEY } from "@/lib/cart";
 import { bankTransfer, paymentRules } from "@/lib/commerce";
 import { formatNgn } from "@/lib/money";
@@ -51,12 +52,12 @@ export function OrderReceipt() {
         <p className="mt-4 font-mono text-gold-bright">{reference}</p>
         <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-muted">
           We could not reload the full order from this browser session. Keep this reference and
-          contact Imperial Signature with it. An order is only confirmed after payment
-          verification.
+          WhatsApp Imperial Signature on {contact.whatsapp}. An order is only confirmed after
+          payment verification.
         </p>
-        <Link href="/contact" className="btn-gold mt-8 inline-block">
-          Contact us
-        </Link>
+        <a href={contact.whatsappHref} className="btn-gold mt-8 inline-block" target="_blank" rel="noreferrer">
+          WhatsApp us
+        </a>
       </div>
     );
   }

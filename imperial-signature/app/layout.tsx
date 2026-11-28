@@ -23,7 +23,12 @@ export const metadata: Metadata = {
     default: `${brand.name} · ${brand.slogan}`,
     template: `%s · ${brand.name}`,
   },
-  description: brand.positioning,
+  description: `${brand.category}. ${brand.tagline} ${brand.taglineFr}`,
+  openGraph: {
+    title: `${brand.name} · ${brand.slogan}`,
+    description: brand.positioning,
+    images: ["/brand/banner.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

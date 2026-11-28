@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { brand, contact } from "@/lib/brand";
+import { BrandLogo } from "@/components/brand-logo";
+import { brand, channels, contact } from "@/lib/brand";
 
 const footerNav = [
-  { href: "/clothing", label: "Clothing" },
-  { href: "/fragrances", label: "Fragrances" },
+  { href: "/clothing", label: "Clothings" },
+  { href: "/fragrances", label: "Perfumes" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/payment-policy", label: "Payment policy" },
@@ -15,11 +16,13 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-[var(--line)] bg-ink-2">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
         <div>
-          <p className="font-display text-2xl tracking-[0.16em] text-cream uppercase">
+          <BrandLogo className="h-16 w-auto" />
+          <p className="mt-4 font-display text-2xl tracking-[0.16em] text-cream uppercase">
             {brand.name}
           </p>
-          <p className="mt-3 max-w-sm text-sm leading-7 text-muted">{brand.tagline}</p>
-          <p className="mt-4 text-xs tracking-[0.18em] text-gold uppercase">{brand.slogan}</p>
+          <p className="mt-2 text-[11px] tracking-[0.18em] text-gold uppercase">{brand.category}</p>
+          <p className="mt-3 font-display text-xl italic text-gold-bright">{brand.slogan}</p>
+          <p className="mt-3 max-w-sm text-sm leading-7 text-muted">{brand.taglineFr}</p>
         </div>
         <div>
           <p className="text-[11px] tracking-[0.22em] text-gold uppercase">House</p>
@@ -34,21 +37,21 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-[11px] tracking-[0.22em] text-gold uppercase">Lagos</p>
-          <p className="mt-4 text-sm leading-7 text-muted">
-            {contact.city}
-            <br />
-            {contact.email}
-            <br />
-            {contact.phone}
-          </p>
-          <p className="mt-3 text-xs text-muted/80">
-            Contact details are placeholders until official channels are published.
-          </p>
+          <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{contact.city}</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {channels.map((channel) => (
+              <li key={channel.id}>
+                <a href={channel.href} className="text-cream/85 hover:text-gold" target={channel.href.startsWith("http") ? "_blank" : undefined} rel={channel.href.startsWith("http") ? "noreferrer" : undefined}>
+                  <span className="text-muted">{channel.label}: </span>
+                  {channel.value}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="border-t border-[var(--line)] px-5 py-5 text-center text-[11px] tracking-[0.16em] text-muted uppercase md:px-8">
-        {brand.name} · Nigeria · Consumer rights reserved, including FCCPC
+        {brand.name} · {brand.category} · Nigeria · Consumer rights reserved, including FCCPC
       </div>
     </footer>
   );

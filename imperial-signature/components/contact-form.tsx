@@ -9,9 +9,11 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="border border-gold/40 p-6 text-sm leading-7 text-muted">
-        Message recorded on this device for the preview. Live enquiries should use{" "}
-        <span className="text-cream">{contact.email}</span> once that address is published. If you
-        have an order, include the order reference.
+        Message recorded on this device for the preview. For a live reply, WhatsApp{" "}
+        <a href={contact.whatsappHref} className="text-cream hover:text-gold">
+          {contact.whatsapp}
+        </a>
+        . If you have an order, include the order reference.
       </div>
     );
   }
@@ -29,8 +31,8 @@ export function ContactForm() {
         <input required className="mt-2 w-full border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream normal-case tracking-normal" />
       </label>
       <label className="block text-[11px] tracking-[0.16em] text-gold uppercase">
-        Email
-        <input type="email" required className="mt-2 w-full border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream normal-case tracking-normal" />
+        Phone or WhatsApp
+        <input type="tel" required className="mt-2 w-full border border-[var(--line)] bg-ink px-3 py-2 text-sm text-cream normal-case tracking-normal" />
       </label>
       <label className="block text-[11px] tracking-[0.16em] text-gold uppercase">
         Order reference (if any)
@@ -44,7 +46,7 @@ export function ContactForm() {
         Send message
       </button>
       <p className="text-xs text-muted">
-        Preview form only — it does not email the house until official channels are live.
+        This form is a preview on this device. WhatsApp {contact.whatsapp} for a live reply.
       </p>
     </form>
   );

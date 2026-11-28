@@ -1,8 +1,8 @@
 # Imperial Signature
 
-Nigerian fashion and fragrance storefront: house unisex clothing plus curated fragrances from other brands.
+Nigerian unisex clothings and perfumes storefront. WhatsApp / phone +234 913 889 5565. TikTok and Instagram: IMPERIAL SIGNATURE.
 
-This is a TypeScript Next.js App Router preview. The catalog, prices, bank account and contact details are **samples / placeholders** until live inventory and official channels are published.
+This is a TypeScript Next.js App Router preview. The catalog, prices and bank account are **samples / placeholders** until live inventory is published.
 
 ## Run
 

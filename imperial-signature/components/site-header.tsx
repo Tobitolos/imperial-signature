@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BrandLogo } from "@/components/brand-logo";
 import { useCart } from "@/components/cart-provider";
+import { brand } from "@/lib/brand";
 
 const nav = [
-  { href: "/clothing", label: "Clothing" },
-  { href: "/fragrances", label: "Fragrances" },
+  { href: "/clothing", label: "Clothings" },
+  { href: "/fragrances", label: "Perfumes" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -32,13 +34,16 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(7,7,7,0.92)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <Link href="/" className="group flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center border border-gold text-[11px] tracking-[0.2em] text-gold">
-            IS
-          </span>
-          <span className="font-display text-xl tracking-[0.18em] text-cream uppercase">
-            Imperial Signature
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
+        <Link href="/" className="group flex min-w-0 items-center gap-3">
+          <BrandLogo className="h-10 w-auto md:h-12" priority />
+          <span className="hidden min-w-0 sm:block">
+            <span className="block font-display text-lg tracking-[0.16em] text-cream uppercase md:text-xl">
+              {brand.name}
+            </span>
+            <span className="block text-[10px] tracking-[0.18em] text-gold uppercase">
+              {brand.category}
+            </span>
           </span>
         </Link>
 

@@ -16,7 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
       />
       <div className="space-y-2 px-5 py-5">
         <p className="text-[10px] tracking-[0.22em] text-gold uppercase">
-          {product.category === "clothing" ? "House line" : product.brand}
+          {product.category === "clothing" ? "Fashion for all" : "Luxury fragrances"}
         </p>
         <h3 className="font-display text-2xl text-cream group-hover:text-gold-bright">
           {product.name}

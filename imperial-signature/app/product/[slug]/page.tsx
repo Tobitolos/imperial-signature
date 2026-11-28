@@ -45,7 +45,7 @@ export default async function ProductPage({
       />
       <div>
         <Link href={catalogHref} className="text-[11px] tracking-[0.22em] text-gold uppercase">
-          {product.category === "clothing" ? "House clothing" : "Curated fragrances"}
+          {product.category === "clothing" ? "Unisex clothings" : "Luxury fragrances"}
         </Link>
         <p className="mt-4 text-sm tracking-[0.16em] text-muted uppercase">{product.brand}</p>
         <h1 className="mt-2 font-display text-5xl text-cream">{product.name}</h1>

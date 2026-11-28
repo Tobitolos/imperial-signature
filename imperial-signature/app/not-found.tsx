@@ -10,7 +10,7 @@ export default function NotFound() {
           Home
         </Link>
         <Link href="/clothing" className="btn-ghost">
-          Clothing
+          Clothings
         </Link>
       </div>
     </div>
